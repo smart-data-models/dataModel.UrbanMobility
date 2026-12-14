@@ -31,9 +31,9 @@ The following entity types are available:
 
 - [GtfsTrip](https://github.com/smart-data-models/dataModel.UrbanMobility/blob/master/GtfsTrip/README.md). GTFS Trip
 
-- [PublicTransportRoute](https://github.com/smart-data-models/dataModel.UrbanMobility/blob/master/PublicTransportRoute/README.md). A generic public transport route
+- [PublicTransportRoute](https://github.com/smart-data-models/dataModel.UrbanMobility/blob/master/PublicTransportRoute/README.md). A generic public transport route data model
 
-- [PublicTransportStop](https://github.com/smart-data-models/dataModel.UrbanMobility/blob/master/PublicTransportStop/README.md). A generic public transport stop
+- [PublicTransportStop](https://github.com/smart-data-models/dataModel.UrbanMobility/blob/master/PublicTransportStop/README.md). A generic public transport stop data model
 
 - [TransitManagement](https://github.com/smart-data-models/dataModel.UrbanMobility/blob/master/TransitManagement/README.md). A public transit system Data Model
 
@@ -45,3 +45,9 @@ The following entity types are available:
 
 ### Contribution
 You can raise an [issue](https://github.com/smart-data-models/dataModel.UrbanMobility/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.UrbanMobility/pulls) on existing data models
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
