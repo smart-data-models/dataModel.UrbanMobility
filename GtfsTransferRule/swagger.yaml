@@ -1,52 +1,87 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GtfsTransferRule: 
-      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsTransferRule/model.yaml#/GtfsTransferRule"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsTransferRule/swagger.yaml
 info:
-  description:  |
-    GTFS Transfer Rule
   title: GtfsTransferRule
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GtfsTransferRule
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsTransferRule/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsTransferRule/examples/example-normalized.jsonld"
+  description: GTFS Transfer Rule
+  version: 0.0.3
+externalDocs:
+  description: GtfsTransferRule data model
+  url: https://github.com/smart-data-models/dataModel.UrbanMobility/tree/master/GtfsTransferRule
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGtfsTransferRuleEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GtfsTransferRule
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GtfsTransferRule'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsTransferRule/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GtfsTransferRule:Malaga:Linea1_Linea5
+                    type: GtfsTransferRule
+                    hasDestination: urn:ngsi-ld:GtfsStop:Malaga_508
+                    hasOrigin: urn:ngsi-ld:GtfsStop:Malaga_101
+                    minimumTransferTime: 10
+                    name: L1_L5
+                    transferType: '0'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsTransferRule/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GtfsTransferRule:Malaga:Linea1_Linea5
+                    type: GtfsTransferRule
+                    hasDestination:
+                      type: Relationship
+                      object: urn:ngsi-ld:GtfsStop:Malaga_508
+                    hasOrigin:
+                      type: Relationship
+                      object: urn:ngsi-ld:GtfsStop:Malaga_101
+                    minimumTransferTime:
+                      type: Property
+                      value: 10
+                    name:
+                      type: Property
+                      value: L1_L5
+                    transferType:
+                      type: Property
+                      value: '0'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+components:
+  schemas:
+    GtfsTransferRule:
+      $ref: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsTransferRule/model.yaml#/GtfsTransferRule

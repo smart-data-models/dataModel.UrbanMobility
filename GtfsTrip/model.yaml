@@ -7,7 +7,7 @@ GtfsTrip:
       x-ngsi:
         type: Property
     bikesAllowed:
-      description: "Same as GTFS `bikes_allowed`. Enum:'0, 1, 2'. See [GTFS](https://developers.google.com/transit/gtfs/reference/#tripstxt)"
+      description: Same as GTFS `bikes_allowed`. Enum:'0, 1, 2'. See [GTFS](https://developers.google.com/transit/gtfs/reference/#tripstxt)
       enum:
         - 0
         - 1
@@ -45,7 +45,7 @@ GtfsTrip:
       x-ngsi:
         type: Property
     direction:
-      description: 'Same as GTFS `direction_id`. Enum:''0, 1'''
+      description: Same as GTFS `direction_id`. Enum:'0, 1'
       enum:
         - 0
         - 1
@@ -130,7 +130,7 @@ GtfsTrip:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     name:
       description: The name of this item
       type: string
@@ -154,7 +154,7 @@ GtfsTrip:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -177,7 +177,7 @@ GtfsTrip:
         model: https://schema.org/Text
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -189,7 +189,7 @@ GtfsTrip:
       x-ngsi:
         type: Property
     wheelChairAccessible:
-      description: 'Same as GTFS `wheelchair_accessible`. Enum:''0, 1, 2'''
+      description: Same as GTFS `wheelchair_accessible`. Enum:'0, 1, 2'
       enum:
         - 0
         - 1
@@ -204,9 +204,9 @@ GtfsTrip:
     - hasRoute
     - hasService
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.UrbanMobility/blob/master/GtfsTrip/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsTrip/schema.json
-  x-model-tags: ""
+  x-model-tags: ''
   x-version: 0.0.1

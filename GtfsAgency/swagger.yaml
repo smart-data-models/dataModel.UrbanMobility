@@ -1,52 +1,87 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GtfsAgency: 
-      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAgency/model.yaml#/GtfsAgency"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAgency/swagger.yaml
 info:
-  description:  |
-    GTFS Agency
   title: GtfsAgency
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GtfsAgency
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAgency/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAgency/examples/example-normalized.jsonld"
+  description: GTFS Agency
+  version: 0.0.2
+externalDocs:
+  description: GtfsAgency data model
+  url: https://github.com/smart-data-models/dataModel.UrbanMobility/tree/master/GtfsAgency
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGtfsAgencyEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GtfsAgency
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GtfsAgency'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAgency/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GtfsAgency:Malaga_EMT
+                    type: GtfsAgency
+                    agencyName: Empresa Malagueña de Transportes
+                    language: ES
+                    page: http://www.emtmalaga.es/
+                    source: http://datosabiertos.malaga.eu/dataset/lineas-y-horarios-bus-google-transit/resource/24e86888-b91e-45bf-a48c-09855832fd52
+                    timezone: Europe/Madrid
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAgency/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GtfsAgency:Malaga_EMT
+                    type: GtfsAgency
+                    agencyName:
+                      type: Property
+                      value: Empresa Malagueña de Transportes
+                    language:
+                      type: Property
+                      value: ES
+                    page:
+                      type: Property
+                      value: http://www.emtmalaga.es/
+                    source:
+                      type: Property
+                      value: http://datosabiertos.malaga.eu/dataset/lineas-y-horarios-bus-google-transit/resource/24e86888-b91e-45bf-a48c-09855832fd52
+                    timezone:
+                      type: Property
+                      value: Europe/Madrid
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.UrbanMobility/context.jsonld
+components:
+  schemas:
+    GtfsAgency:
+      $ref: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAgency/model.yaml#/GtfsAgency

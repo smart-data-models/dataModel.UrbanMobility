@@ -1,52 +1,312 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TransitManagement: 
-      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/TransitManagement/model.yaml#/TransitManagement"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UrbanMobility/TransitManagement/swagger.yaml
 info:
-  description:  |
-    A public transit system Data Model
   title: TransitManagement
-  version: "0.0.4"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TransitManagement
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/TransitManagement/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/TransitManagement/examples/example-normalized.jsonld"
+  description: A public transit system Data Model
+  version: 0.1.0
+externalDocs:
+  description: TransitManagement data model
+  url: https://github.com/smart-data-models/dataModel.UrbanMobility/tree/master/TransitManagement
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTransitManagementEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TransitManagement
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TransitManagement'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/TransitManagement/examples/example.jsonld'
+                  value:
+                  - vehicle_label: A03
+                    current_stop_sequence: 1001
+                    vehicleType: hopper
+                    route_color: 00FFFF
+                    agency_fare_url: http://charteredbike.in/surat/?page_id=1021
+                    observationDateTime: '2021-10-28T08:13:22+05:30'
+                    stop_sequence: 24
+                    route_type: '1'
+                    agency_lang: en
+                    start_date: '2022-03-01'
+                    start_time: '11:15:35'
+                    routeStopSequence:
+                    - '10'
+                    - '1001'
+                    - '1002'
+                    - '1003'
+                    - '1004'
+                    - '1005'
+                    direction_id: 0
+                    actual_trip_start_time: '2021-10-28T07:46:51+05:30'
+                    agency_url: http://charteredbike.in/surat/
+                    type: TransitManagement
+                    travelTime: '22:11:14'
+                    agency_name: Chartered Bike Surat
+                    last_tracked_time: '2021-10-28T08:13:22'
+                    actual_trip_end_time: '2021-10-28T08:24:22+05:30'
+                    trip_id: '23952340'
+                    last_stop_id: '4032'
+                    stop_code: F12
+                    current_status: INCOMING_AT
+                    agency_timezone: Asia/Kolkata
+                    route_id: 17AD
+                    travelDistance: 9.00174
+                    tripDirection: DN
+                    trip_delay: 11968
+                    route_long_name: Baiyappanahalli to Mysuru Road
+                    bearing: 90
+                    stop_name: DEVASHISH NAGAR MORA BHAGAL
+                    speed: 28
+                    stop_id: '1016'
+                    arrival_time: '22:00:28'
+                    route_desc: Phase1-Phase2
+                    last_stop_arrival_time: '13:30:12'
+                    route_text_color: FFD700
+                    id: https://smart-data-models.github.io/IUDX/TransitManagement/schema.json
+                    schedule_relationship: SCHEDULED
+                    agency_id: agency001
+                    license_plate: GJ05BX1583
+                    trip_direction: DN
+                    route_short_name: Purple Line
+                    departure_time: '22:00:33'
+                    standingCapacity: 20
+                    vehicleID: 52TC12
+                    depotID: '1'
+                    seatingCapacity: 70
+                    depotName: BHESTAN DEPOT
+                    acAvailable: 'yes'
+                    timestamp: '2021-10-28T08:13:22+05:30'
+                    vehicle_id: 52TC12
+                    standing_capacity: 20
+                    uncertainity: 0
+                    ac_available: 'yes'
+                    seating_capacity: 70
+                    depot_id: '1'
+                    depot_name: BHESTAN DEPOT
+                    '@context':
+                    - iudx:TransitManagement
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/TransitManagement/examples/example-normalized.jsonld'
+                  value:
+                  - id: https://smart-data-models.github.io/IUDX/TransitManagement/schema.json
+                    type: TransitManagement
+                    vehicleType:
+                      type: Property
+                      value: hopper
+                    trip_delay:
+                      type: Property
+                      value: 11968
+                    agency_lang:
+                      type: Property
+                      value: en
+                    depot_name:
+                      type: Property
+                      value: BHESTAN DEPOT
+                    travelTime:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '22:11:14'
+                    direction_id:
+                      type: Property
+                      value: 'false'
+                    schedule_relationship:
+                      type: Property
+                      value: SCHEDULED
+                    vehicle_id:
+                      type: Property
+                      value: 52TC12
+                    agency_fare_url:
+                      type: Property
+                      value: http://charteredbike.in/surat/?page_id=1021
+                    actual_trip_end_time:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2021-10-28T08:24:22+05:30'
+                    last_tracked_time:
+                      type: Property
+                      value:
+                        '@type': time
+                        '@value': 08:13:22
+                    standing_capacity:
+                      type: Property
+                      value: 20
+                    last_stop_arrival_time:
+                      type: Property
+                      value:
+                        '@type': time
+                        '@value': '13:30:12'
+                    agency_id:
+                      type: Property
+                      value: agency001
+                    current_status:
+                      type: Property
+                      value: INCOMING_AT
+                    route_type:
+                      type: Property
+                      value: '1'
+                    speed:
+                      type: Property
+                      value: 28
+                    route_id:
+                      type: Property
+                      value: 17AD
+                    seating_capacity:
+                      type: Property
+                      value: 70
+                    vehicle_label:
+                      type: Property
+                      value: A03
+                    timestamp:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2021-10-28T08:13:22+05:30'
+                    arrival_time:
+                      type: Property
+                      value:
+                        '@type': time
+                        '@value': '22:00:28'
+                    route_long_name:
+                      type: Property
+                      value: Baiyappanahalli to Mysuru Road
+                    agency_timezone:
+                      type: Property
+                      value: Asia/Kolkata
+                    stop_code:
+                      type: Property
+                      value: F12
+                    agency_name:
+                      type: Property
+                      value: Chartered Bike Surat
+                    route_desc:
+                      type: Property
+                      value: Phase1-Phase2
+                    license_plate:
+                      type: Property
+                      value: GJ05BX1583
+                    stop_id:
+                      type: Property
+                      value: '1016'
+                    uncertainity:
+                      type: Property
+                      value: 'false'
+                    route_color:
+                      type: Property
+                      value: 00FFFF
+                    travelDistance:
+                      type: Property
+                      value: 9.00174
+                    actual_trip_start_time:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2021-10-28T07:46:51+05:30'
+                    bearing:
+                      type: Property
+                      value: 90
+                    stop_sequence:
+                      type: Property
+                      value: 24
+                    start_date:
+                      type: Property
+                      value:
+                        '@type': date
+                        '@value': '2022-03-01'
+                    current_stop_sequence:
+                      type: Property
+                      value: 1001
+                    start_time:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '11:15:35'
+                    trip_id:
+                      type: Property
+                      value: '23952340'
+                    route_text_color:
+                      type: Property
+                      value: FFD700
+                    ac_available:
+                      type: Property
+                      value: 'yes'
+                    tripDirection:
+                      type: Property
+                      value: DN
+                    agency_url:
+                      type: Property
+                      value: http://charteredbike.in/surat/
+                    routeStopSequence:
+                      type: Property
+                      value:
+                      - '10'
+                      - '1001'
+                      - '1002'
+                      - '1003'
+                      - '1004'
+                      - '1005'
+                    trip_direction:
+                      type: Property
+                      value: DN
+                    departure_time:
+                      type: Property
+                      value:
+                        '@type': time
+                        '@value': '22:00:33'
+                    last_stop_id:
+                      type: Property
+                      value: '4032'
+                    route_short_name:
+                      type: Property
+                      value: Purple Line
+                    stop_name:
+                      type: Property
+                      value: DEVASHISH NAGAR MORA BHAGAL
+                    depot_id:
+                      type: Property
+                      value: '1'
+                    observationDateTime:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2021-10-28T08:13:22+05:30'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+components:
+  schemas:
+    TransitManagement:
+      $ref: https://smart-data-models.github.io/dataModel.UrbanMobility/TransitManagement/model.yaml#/TransitManagement

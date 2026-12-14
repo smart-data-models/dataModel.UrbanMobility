@@ -1,52 +1,99 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GtfsAccessPoint: 
-      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAccessPoint/model.yaml#/GtfsAccessPoint"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAccessPoint/swagger.yaml
 info:
-  description:  |
-    GTFS Access Point
   title: GtfsAccessPoint
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GtfsAccessPoint
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAccessPoint/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAccessPoint/examples/example-normalized.jsonld"
+  description: GTFS Access Point
+  version: 0.0.1
+externalDocs:
+  description: GtfsAccessPoint data model
+  url: https://github.com/smart-data-models/dataModel.UrbanMobility/tree/master/GtfsAccessPoint
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGtfsAccessPointEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GtfsAccessPoint
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GtfsAccessPoint'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAccessPoint/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AccessPoint:Madrid:acc_4_1_3
+                    type: GtfsAccessPoint
+                    address:
+                      addressCountry: ES
+                      addressLocality: Madrid
+                      streetAddress: Calle de Bravo Murillo 377
+                      type: PostalAddress
+                    hasParentStation: urn:ngsi-ld:GtfsStation:Madrid:est_90_21
+                    location:
+                      coordinates:
+                      - -3.69036
+                      - 40.46629
+                      type: Point
+                    name: Bravo Murillo
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAccessPoint/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AccessPoint:Madrid:acc_4_1_3
+                    type: GtfsAccessPoint
+                    address:
+                      type: Property
+                      value:
+                        addressLocality: Madrid
+                        addressCountry: ES
+                        streetAddress: Calle de Bravo Murillo 377
+                        type: PostalAddress
+                    hasParentStation:
+                      type: Relationship
+                      object: urn:ngsi-ld:GtfsStation:Madrid:est_90_21
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.69036
+                        - 40.46629
+                    name:
+                      type: Property
+                      value: Bravo Murillo
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+components:
+  schemas:
+    GtfsAccessPoint:
+      $ref: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsAccessPoint/model.yaml#/GtfsAccessPoint

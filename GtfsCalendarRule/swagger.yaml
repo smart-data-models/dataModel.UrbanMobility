@@ -1,52 +1,115 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GtfsCalendarRule: 
-      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsCalendarRule/model.yaml#/GtfsCalendarRule"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsCalendarRule/swagger.yaml
 info:
-  description:  |
-    Smart Data Models. GTFS Calendar Rule
   title: GtfsCalendarRule
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GtfsCalendarRule
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsCalendarRule/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsCalendarRule/examples/example-normalized.jsonld"
+  description: Smart Data Models. GTFS Calendar Rule
+  version: 0.0.1
+externalDocs:
+  description: GtfsCalendarRule data model
+  url: https://github.com/smart-data-models/dataModel.UrbanMobility/tree/master/GtfsCalendarRule
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGtfsCalendarRuleEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GtfsCalendarRule
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GtfsCalendarRule'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsCalendarRule/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CalendarRule:Madrid:Rule1267
+                    type: GtfsCalendarRule
+                    endDate: '2019-01-01'
+                    friday: true
+                    hasService: urn:ngsi-ld:GtfsService:Madrid:Hospital_1
+                    monday: true
+                    name: Rule Hospital Service 1
+                    saturday: false
+                    startDate: '2018-01-01'
+                    sunday: false
+                    thursday: true
+                    tuesday: true
+                    wednesday: true
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsCalendarRule/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CalendarRule:Madrid:Rule1267
+                    type: GtfsCalendarRule
+                    endDate:
+                      type: Property
+                      value:
+                        '@type': Date
+                        '@value': '2019-01-01'
+                    friday:
+                      type: Property
+                      value: true
+                    hasService:
+                      type: Relationship
+                      object: urn:ngsi-ld:GtfsService:Madrid:Hospital_1
+                    monday:
+                      type: Property
+                      value: true
+                    name:
+                      type: Property
+                      value: Rule Hospital Service 1
+                    saturday:
+                      type: Property
+                      value: false
+                    startDate:
+                      type: Property
+                      value:
+                        '@type': Date
+                        '@value': '2018-01-01'
+                    sunday:
+                      type: Property
+                      value: false
+                    thursday:
+                      type: Property
+                      value: true
+                    tuesday:
+                      type: Property
+                      value: true
+                    wednesday:
+                      type: Property
+                      value: true
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.UrbanMobility/context.jsonld
+components:
+  schemas:
+    GtfsCalendarRule:
+      $ref: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsCalendarRule/model.yaml#/GtfsCalendarRule
