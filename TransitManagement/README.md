@@ -7,7 +7,7 @@ Version: 0.1.0
 A public transit system Data Model
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.UrbanMobility/TransitManagement/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.UrbanMobility/TransitManagement/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.UrbanMobility/blob/master/TransitManagement/doc/spec.md)
 
