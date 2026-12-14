@@ -1,52 +1,95 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GtfsFrequency: 
-      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsFrequency/model.yaml#/GtfsFrequency"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsFrequency/swagger.yaml
 info:
-  description:  |
-    GTFS Frequency
   title: GtfsFrequency
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GtfsFrequency
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsFrequency/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsFrequency/examples/example-normalized.jsonld"
+  description: GTFS Frequency
+  version: 0.0.2
+externalDocs:
+  description: GtfsFrequency data model
+  url: https://github.com/smart-data-models/dataModel.UrbanMobility/tree/master/GtfsFrequency
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGtfsFrequencyEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GtfsFrequency
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GtfsFrequency'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsFrequency/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GtfsFrequency:Malaga:Linea1
+                    type: GtfsFrequency
+                    description: Cada 10 minutos
+                    endTime: '10:25:00'
+                    hasTrip: urn:ngsi-ld:GtfsTrip:Spain:Malaga:1
+                    headwaySeconds: 600
+                    name: Laborables
+                    startTime: 07:00:00
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsFrequency/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GtfsFrequency:Malaga:Linea1
+                    type: GtfsFrequency
+                    description:
+                      type: Property
+                      value: Cada 10 minutos
+                    endTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-03-19T10:25:00Z'
+                    hasTrip:
+                      type: Relationship
+                      object: urn:ngsi-ld:GtfsTrip:Spain:Malaga:1
+                    headwaySeconds:
+                      type: Property
+                      value: 600
+                    name:
+                      type: Property
+                      value: Laborables
+                    startTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-03-19T07:00:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+components:
+  schemas:
+    GtfsFrequency:
+      $ref: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsFrequency/model.yaml#/GtfsFrequency

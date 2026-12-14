@@ -1,52 +1,91 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GtfsShape: 
-      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsShape/model.yaml#/GtfsShape"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsShape/swagger.yaml
 info:
-  description:  |
-    GTFS Shape
   title: GtfsShape
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GtfsShape
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsShape/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsShape/examples/example-normalized.jsonld"
+  description: GTFS Shape
+  version: 0.0.2
+externalDocs:
+  description: GtfsShape data model
+  url: https://github.com/smart-data-models/dataModel.UrbanMobility/tree/master/GtfsShape
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGtfsShapeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GtfsShape
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GtfsShape'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsShape/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GtfsShape:101
+                    type: GtfsShape
+                    location:
+                      coordinates:
+                      - - -4.421394
+                        - 36.73826
+                      - - -4.421428
+                        - 36.73825
+                      - - -4.421505
+                        - 36.738186
+                      - - -4.421525
+                        - 36.738033
+                      type: LineString
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsShape/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GtfsShape:101
+                    type: GtfsShape
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: LineString
+                        coordinates:
+                        - - -4.421394
+                          - 36.73826
+                        - - -4.421428
+                          - 36.73825
+                        - - -4.421505
+                          - 36.738186
+                        - - -4.421525
+                          - 36.738033
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UrbanMobility/master/context.jsonld
+components:
+  schemas:
+    GtfsShape:
+      $ref: https://smart-data-models.github.io/dataModel.UrbanMobility/GtfsShape/model.yaml#/GtfsShape
